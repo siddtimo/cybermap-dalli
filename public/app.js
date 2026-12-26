@@ -12,8 +12,8 @@ state.map = map;
 // ---- basemaps (public tiles) ----
 const yesterday = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
 const BASES = {
-  dark: L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-    { attribution: "© OpenStreetMap © CARTO", subdomains: "abcd", maxZoom: 19 }),
+  dark: L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    { attribution: "© OpenStreetMap contributors", maxZoom: 19, className: "dark-tiles" }),
   satellite: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
     { attribution: "Esri, Maxar, Earthstar Geographics", maxZoom: 18 }),
   nasa: L.tileLayer(`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/${yesterday}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,

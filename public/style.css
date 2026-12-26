@@ -45,3 +45,4 @@ input,button{font:inherit;border-radius:10px;border:1px solid var(--line);backgr
 #dalliForm{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
 #dalliForm input{flex:1}
 @media(max-width:760px){#panel{width:210px}#clock{display:none}.brand{font-size:16px}}
+.dark-tiles{filter:invert(90%) hue-rotate(180deg) brightness(.9) contrast(.9)}
