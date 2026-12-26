@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CyberMap + Dalli 🛰️ — World Intelligence Map</title>
+<meta name="description" content="Real-time world map: public satellite imagery, earthquakes, flights, ISS, weather, public cameras — with Dalli, your map chatbot." />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+<link rel="stylesheet" href="style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>" />
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">🛰️ <strong>CyberMap</strong><span class="dim"> + Dalli</span></div>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search city / place… (try Bengaluru, Tokyo, London)" autocomplete="off" />
+    <button id="searchBtn">Fly ✈️</button>
+  </div>
+  <div id="clock" class="dim" title="UTC"></div>
+</header>
+
+<aside id="panel">
+  <h2>Layers</h2>
+  <div id="basemaps" role="radiogroup" aria-label="Basemap">
+    <label><input type="radio" name="base" value="dark" checked /> 🌑 Dark Cyber</label>
+    <label><input type="radio" name="base" value="satellite" /> 🛰️ Satellite (Esri)</label>
+    <label><input type="radio" name="base" value="nasa" /> 🌍 NASA True-Color</label>
+  </div>
+  <div id="toggles"></div>
+  <h2>Live Stats</h2>
+  <div id="stats" class="stats">Loading…</div>
+  <h2>Top Earthquakes</h2>
+  <ol id="topQuakes" class="mini"></ol>
+  <p class="fineprint">Public data only: USGS · OpenSky · Open-Meteo · NASA GIBS · Esri · wheretheiss.at.<br/>
+  Threat arcs are <b>simulated</b>. Cameras are links to public webcams.</p>
+</aside>
+
+<main id="map" aria-label="World map"></main>
+<div id="legend"></div>
+
+<!-- Dalli chatbot -->
+<button id="dalliFab" aria-label="Open Dalli chatbot" title="Chat with Dalli">🛰️<span>Dalli</span></button>
+<section id="dalli" aria-label="Dalli chatbot" hidden>
+  <header><span class="avatar">🛰️</span><div><strong>Dalli</strong><small>your map co-pilot · online</small></div>
+    <button id="dalliClose" aria-label="Close chat">✕</button></header>
+  <div id="dalliLog"></div>
+  <div id="dalliChips"></div>
+  <form id="dalliForm"><input id="dalliInput" placeholder="Ask Dalli… e.g. show flights" autocomplete="off" /><button>Send</button></form>
+</section>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="app.js"></script>
+<script src="dalli.js"></script>
+</body>
+</html>
